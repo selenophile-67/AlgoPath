@@ -1,12 +1,12 @@
-# AlgoPath – Adaptive Competitive Programming Mastery & Learning Path Engine
+# AlgoPath
 
 <p align="center">
-  <strong>Analyze. Identify. Improve. Master.</strong>
+  <strong>Adaptive Competitive Programming Mastery & Learning Path Engine</strong>
 </p>
 
-AlgoPath is an intelligent, adaptive learning platform designed to help competitive programmers identify their weaknesses, strengthen foundational algorithmic concepts, and achieve their target competitive programming ratings.
+AlgoPath is an intelligent, adaptive learning platform designed to help competitive programmers identify their weaknesses, strengthen foundational algorithmic concepts and achieve their target competitive programming ratings.
 
-Instead of following a generic problem-solving roadmap, AlgoPath analyzes a programmer's practice history, evaluates concept-level mastery, detects missing prerequisites, and generates a personalized learning path based on actual performance.
+Instead of following a generic problem-solving roadmap, AlgoPath analyzes a programmer's practice history, evaluates concept-level mastery, detects missing prerequisites and generates a personalized learning path based on actual performance.
 
 The goal is simple: **Help competitive programmers understand not just what they are struggling with, but why they are struggling and what they should learn next.**
 
@@ -34,7 +34,7 @@ The goal is simple: **Help competitive programmers understand not just what they
 
 Competitive programming requires more than solving problems consistently. It requires a strong understanding of algorithmic concepts and the relationships between them.
 
-A programmer struggling with Dynamic Programming, for example, might not necessarily have a problem with DP itself. The actual weakness could be in recursion, state transitions, or graph traversal.
+A programmer struggling with Dynamic Programming, for example, might not necessarily have a problem with DP itself. The actual weakness could be in recursion, state transitions or graph traversal.
 
 Traditional learning platforms often recommend problems based on difficulty or topic without identifying these underlying knowledge gaps.
 
@@ -197,7 +197,7 @@ Collects practice history through Codeforces synchronization and manually record
 
 **Step 2 – Build Skill Profiles**
 
-The skill profiler evaluates individual concepts using accuracy, attempt efficiency, difficulty coverage, and solving independence.
+The skill profiler evaluates individual concepts using accuracy, attempt efficiency, difficulty coverage and solving independence.
 
 **Step 3 – Detect Weaknesses**
 
@@ -205,11 +205,11 @@ The prerequisite detection engine identifies struggling concepts and explores th
 
 **Step 4 – Generate Personalized Roadmaps**
 
-The adaptive path generator prioritizes foundational concepts, prerequisite order, mastery gaps, and downstream learning impact.
+The adaptive path generator prioritizes foundational concepts, prerequisite order, mastery gaps and downstream learning impact.
 
 **Step 5 – Track Learning Progress**
 
-Users complete recommended practice milestones, update roadmap progress, and record assessment scores.
+Users complete recommended practice milestones, update roadmap progress and record assessment scores.
 
 **Step 6 – Measure Improvement**
 
@@ -442,9 +442,9 @@ The synchronization endpoint is:
 GET /api/codeforces/sync?handle=YOUR_HANDLE
 ```
 
-It retrieves profile information, submission history, and contest rating history.
+It retrieves profile information, submission history and contest rating history.
 
-The server processes recent submissions, groups attempts by problem, and normalizes verdicts into:
+The server processes recent submissions, groups attempts by problem and normalizes verdicts into:
 
 - AC – Accepted
 - WA – Wrong Answer
@@ -504,7 +504,7 @@ Potential directions for extending AlgoPath include:
 
 ## Contributing
 
-Contributions, suggestions, and feature requests are welcome!
+Contributions, suggestions and feature requests are welcome!
 
 If you would like to contribute:
 
@@ -535,6 +535,40 @@ git push origin feature/your-feature-name
 ## License
 
 A license has not yet been specified in this repository. Please check with the repository owner before using or redistributing the project.
+
+---
+
+
+## 📖 Acknowledgements
+
+- [Google AI Studio](https://aistudio.google.com/apps) – AI-powered development platform used during project development.
+- The open-source developer community for the tools and libraries used in this project.
+
+---
+
+## 👩‍💻 Author
+
+**Oishee Biswas**
+
+GitHub: [@selenophile-67](https://github.com/selenophile-67)
+
+---
+
+## 👥 Contributors
+
+Developed as part of the HOLOCRON Hackathon.
+
+Team members and their respective GitHub profiles are here:
+
+- **[Oishee Biswas](https://github.com/selenophile-67)** — Frontend
+- **[Sneha Ghosh](https://github.com/endymion-div)** — Backend
+- **[Srimaa Priyadarsini Sahoo](https://github.com/Sri282009)** — UI/UX Designing
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
+
+**Made with ❤️ and a passion for building cinematic web experiences.**
 
 ---
 
