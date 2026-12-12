@@ -64,10 +64,10 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="bg-[#111827] border border-slate-800 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-white">Practice & Submission History</h2>
-          <p className="text-sm text-slate-400 mt-0.5">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Practice & Submission History</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
             {submissions.length} logged attempts · Adding new attempts updates skill scores and roadmap priority immediately
           </p>
         </div>
@@ -85,34 +85,34 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
       {showAddForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-[#111827] border border-indigo-500/40 rounded-xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          className="bg-white dark:bg-[#111827] border border-indigo-300 dark:border-indigo-500/40 rounded-xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
           <div>
-            <label className="block text-xs text-slate-400 mb-1">Problem ID</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Problem ID</label>
             <input
               type="text"
               value={problemId}
               onChange={(e) => setProblemId(e.target.value)}
               required
-              className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
           <div>
-            <label className="block text-xs text-slate-400 mb-1">Problem Title</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Problem Title</label>
             <input
               type="text"
               value={problemTitle}
               onChange={(e) => setProblemTitle(e.target.value)}
               required
-              className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
           <div>
-            <label className="block text-xs text-slate-400 mb-1">Concept</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Concept</label>
             <select
               value={conceptId}
               onChange={(e) => setConceptId(e.target.value)}
-              className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             >
               {CONCEPT_GRAPH.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -122,11 +122,11 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-xs text-slate-400 mb-1">Verdict</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Verdict</label>
             <select
               value={verdict}
               onChange={(e) => setVerdict(e.target.value as Verdict)}
-              className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             >
               <option value="AC">AC (Accepted)</option>
               <option value="WA">WA (Wrong Answer)</option>
@@ -136,7 +136,7 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-xs text-slate-400 mb-1">Difficulty Rating</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Difficulty Rating</label>
             <input
               type="number"
               min={800}
@@ -144,41 +144,41 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
               step={100}
               value={rating}
               onChange={(e) => setRating(Number(e.target.value))}
-              className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono-num text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs font-mono-num text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
           <div>
-            <label className="block text-xs text-slate-400 mb-1">Attempts</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Attempts</label>
             <input
               type="number"
               min={1}
               max={50}
               value={attempts}
               onChange={(e) => setAttempts(Number(e.target.value))}
-              className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono-num text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs font-mono-num text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
           <div>
-            <label className="block text-xs text-slate-400 mb-1">Solve Time (min)</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Solve Time (min)</label>
             <input
               type="number"
               min={1}
               max={300}
               value={solveTimeMin}
               onChange={(e) => setSolveTimeMin(Number(e.target.value))}
-              className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono-num text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs font-mono-num text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
           <div className="flex items-end gap-2">
             <div className="flex-1">
-              <label className="block text-xs text-slate-400 mb-1">Hints Used</label>
+              <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Hints Used</label>
               <input
                 type="number"
                 min={0}
                 max={10}
                 value={hintsUsed}
                 onChange={(e) => setHintsUsed(Number(e.target.value))}
-                className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono-num text-white focus:outline-none focus:border-indigo-500"
+                className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs font-mono-num text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
             <button
@@ -192,8 +192,8 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
       )}
 
       {/* Search & Filter */}
-      <div className="bg-[#111827] border border-slate-800 rounded-xl overflow-hidden">
-        <div className="p-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -201,11 +201,11 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search problem or concept..."
-              className="bg-[#0B101B] border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 w-64"
+              className="bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 w-64"
             />
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-[#0B101B] border border-slate-800 rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg">
             {VERDICTS.map((v) => (
               <button
                 key={v}
@@ -214,7 +214,7 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
                 className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   verdictFilter === v
                     ? 'bg-indigo-600 text-white'
-                    : 'text-slate-400 hover:text-slate-200'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
                 {v}
@@ -227,7 +227,7 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 text-[11px] font-medium text-slate-400 bg-[#0D1322]">
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#0D1322]">
                 <th className="py-2.5 px-4">Date</th>
                 <th className="py-2.5 px-4">Problem</th>
                 <th className="py-2.5 px-4">Concept</th>
@@ -238,10 +238,10 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
                 <th className="py-2.5 px-4 text-right">Hints</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70 text-xs">
+            <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/70 text-xs">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-slate-400">
+                  <td colSpan={8} className="py-8 text-center text-slate-500 dark:text-slate-400">
                     No submissions match your current filters.
                   </td>
                 </tr>
@@ -249,38 +249,38 @@ export const PracticeLogView: React.FC<PracticeLogViewProps> = ({
                 filtered.map((row) => {
                   const verdictColor =
                     row.verdict === 'AC'
-                      ? 'text-emerald-400'
+                      ? 'text-emerald-600 dark:text-emerald-400'
                       : row.verdict === 'TLE'
-                        ? 'text-amber-400'
-                        : 'text-rose-400';
+                        ? 'text-amber-600 dark:text-amber-400'
+                        : 'text-rose-600 dark:text-rose-400';
                   return (
                     <tr
                       key={row.id}
-                      className="hover:bg-[#161F33] transition-colors h-10"
+                      className="hover:bg-slate-50 dark:hover:bg-[#161F33] transition-colors h-10"
                     >
-                      <td className="px-4 font-mono-num text-slate-400 whitespace-nowrap">
+                      <td className="px-4 font-mono-num text-slate-500 dark:text-slate-400 whitespace-nowrap">
                         {row.submittedAt}
                       </td>
-                      <td className="px-4 text-slate-100 font-medium">
-                        <span className="font-mono-num text-slate-400 mr-2">{row.problemId}</span>
+                      <td className="px-4 text-slate-900 dark:text-slate-100 font-medium">
+                        <span className="font-mono-num text-slate-500 dark:text-slate-400 mr-2">{row.problemId}</span>
                         {row.problemTitle}
                       </td>
-                      <td className="px-4 text-slate-300 whitespace-nowrap">
+                      <td className="px-4 text-slate-600 dark:text-slate-300 whitespace-nowrap">
                         {CONCEPT_MAP[row.conceptId]?.name ?? row.conceptId}
                       </td>
-                      <td className="px-4 text-right font-mono-num text-slate-200">
+                      <td className="px-4 text-right font-mono-num text-slate-800 dark:text-slate-200">
                         {row.rating}
                       </td>
                       <td className={`px-4 text-right font-mono-num font-semibold ${verdictColor}`}>
                         {row.verdict}
                       </td>
-                      <td className="px-4 text-right font-mono-num text-slate-300">
+                      <td className="px-4 text-right font-mono-num text-slate-700 dark:text-slate-300">
                         {row.attempts}
                       </td>
-                      <td className="px-4 text-right font-mono-num text-slate-300">
+                      <td className="px-4 text-right font-mono-num text-slate-700 dark:text-slate-300">
                         {row.solveTimeMin}m
                       </td>
-                      <td className="px-4 text-right font-mono-num text-slate-400">
+                      <td className="px-4 text-right font-mono-num text-slate-500 dark:text-slate-400">
                         {row.hintsUsed}
                       </td>
                     </tr>

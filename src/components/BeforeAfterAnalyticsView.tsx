@@ -5,6 +5,7 @@ import { BeforeAfterComparison, ContestRecord } from '../types/cp';
 interface BeforeAfterAnalyticsViewProps {
   comparison: BeforeAfterComparison;
   contests: ContestRecord[];
+  theme: 'light' | 'dark';
   onRecordCheckpoint: () => void;
   onSimulateGuidedPractice: () => void;
 }
@@ -12,9 +13,11 @@ interface BeforeAfterAnalyticsViewProps {
 export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> = ({
   comparison,
   contests,
+  theme,
   onRecordCheckpoint,
   onSimulateGuidedPractice,
 }) => {
+  const isDark = theme === 'dark';
   const { before, after } = comparison;
 
   const kpis = [
@@ -88,10 +91,10 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
   return (
     <div className="space-y-6">
       {/* Header + Actions */}
-      <div className="bg-[#111827] border border-slate-800 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-white">Before & After Performance Analytics</h2>
-          <p className="text-sm text-slate-400 mt-0.5">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Before & After Performance Analytics</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
             Measuring accuracy, solving speed, difficulty progression, and rating lift after following adaptive recommendations
           </p>
         </div>
@@ -100,9 +103,9 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
           <button
             type="button"
             onClick={onSimulateGuidedPractice}
-            className="px-3.5 py-2 text-xs font-medium bg-[#0B101B] hover:bg-slate-800 border border-slate-700 text-slate-100 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="px-3.5 py-2 text-xs font-medium bg-slate-50 dark:bg-[#0B101B] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
             Simulate Guided Week Practice
           </button>
           <button
@@ -121,14 +124,14 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
         {kpis.map((item) => (
           <div
             key={item.label}
-            className="bg-[#111827] border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-2"
+            className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-2"
           >
-            <span className="text-xs text-slate-400">{item.label}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">{item.label}</span>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xl font-bold font-mono-num text-white">{item.after}</span>
+              <span className="text-xl font-bold font-mono-num text-slate-900 dark:text-white">{item.after}</span>
               <span
                 className={`text-xs font-mono-num font-semibold flex items-center gap-0.5 ${
-                  item.positive ? 'text-emerald-400' : 'text-rose-400'
+                  item.positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                 }`}
               >
                 {item.positive ? (
@@ -149,17 +152,17 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
       {/* Main Charts Row */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Topic-Wise Mastery Before vs After */}
-        <section className="xl:col-span-7 bg-[#111827] border border-slate-800 rounded-xl p-6 space-y-5">
+        <section className="xl:col-span-7 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h3 className="text-base font-semibold text-white">Topic-Wise Mastery Delta</h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">Topic-Wise Mastery Delta</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Baseline proficiency vs current mastery across key concepts
               </p>
             </div>
-            <div className="flex items-center gap-4 text-xs text-slate-400 shrink-0">
+            <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400 shrink-0">
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-slate-600 inline-block" /> Before
+                <span className="w-2.5 h-2.5 rounded-sm bg-slate-400 dark:bg-slate-600 inline-block" /> Before
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-indigo-500 inline-block" /> After
@@ -171,14 +174,16 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
             {comparison.topicDeltas.map((t) => (
               <div key={t.conceptId} className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-200 font-medium">{t.name}</span>
+                  <span className="text-slate-800 dark:text-slate-200 font-medium">{t.name}</span>
                   <div className="font-mono-num flex items-center gap-2">
-                    <span className="text-slate-400">{t.beforeScore}%</span>
-                    <span className="text-slate-600">→</span>
-                    <span className="text-white font-semibold">{t.afterScore}%</span>
+                    <span className="text-slate-500 dark:text-slate-400">{t.beforeScore}%</span>
+                    <span className="text-slate-400 dark:text-slate-600">→</span>
+                    <span className="text-slate-900 dark:text-white font-semibold">{t.afterScore}%</span>
                     <span
                       className={
-                        t.delta >= 0 ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold'
+                        t.delta >= 0
+                          ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                          : 'text-rose-600 dark:text-rose-400 font-semibold'
                       }
                     >
                       ({t.delta >= 0 ? `+${t.delta}` : t.delta}%)
@@ -186,13 +191,13 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="w-full h-1.5 bg-[#0B101B] rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-slate-100 dark:bg-[#0B101B] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-slate-600 rounded-full"
+                      className="h-full bg-slate-400 dark:bg-slate-600 rounded-full"
                       style={{ width: `${t.beforeScore}%` }}
                     />
                   </div>
-                  <div className="w-full h-1.5 bg-[#0B101B] rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-slate-100 dark:bg-[#0B101B] rounded-full overflow-hidden">
                     <div
                       className="h-full bg-indigo-500 rounded-full transition-all duration-300"
                       style={{ width: `${t.afterScore}%` }}
@@ -207,16 +212,16 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
         {/* Contest Rating & Weekly Cadence */}
         <div className="xl:col-span-5 space-y-6">
           {/* Contest Rating Progression */}
-          <section className="bg-[#111827] border border-slate-800 rounded-xl p-6 space-y-4">
+          <section className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
             <div>
-              <h3 className="text-base font-semibold text-white">Contest Rating Progression</h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">Contest Rating Progression</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Official rated round trajectory
               </p>
             </div>
 
             {contests.length === 0 ? (
-              <p className="text-xs text-slate-400 py-8 text-center">
+              <p className="text-xs text-slate-500 dark:text-slate-400 py-8 text-center">
                 No rated contests recorded yet.
               </p>
             ) : (
@@ -232,14 +237,14 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
                           y1={y}
                           x2={chartW - padX}
                           y2={y}
-                          stroke="#1E293B"
+                          stroke={isDark ? '#1E293B' : '#E2E8F0'}
                           strokeDasharray="3 3"
                         />
                         <text
                           x={padX - 8}
                           y={y + 4}
                           textAnchor="end"
-                          fill="#64748B"
+                          fill={isDark ? '#64748B' : '#64748B'}
                           fontSize="10"
                           fontFamily="JetBrains Mono, monospace"
                         >
@@ -252,7 +257,7 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
                   <path
                     d={linePath}
                     fill="none"
-                    stroke="#6366F1"
+                    stroke={isDark ? '#6366F1' : '#4F46E5'}
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
@@ -263,15 +268,15 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
                         cx={pt.x}
                         cy={pt.y}
                         r={4.5}
-                        fill="#0B101B"
-                        stroke="#818CF8"
+                        fill={isDark ? '#0B101B' : '#FFFFFF'}
+                        stroke={isDark ? '#818CF8' : '#4F46E5'}
                         strokeWidth={2.5}
                       />
                       <text
                         x={pt.x}
                         y={pt.y - 10}
                         textAnchor="middle"
-                        fill="#E2E8F0"
+                        fill={isDark ? '#E2E8F0' : '#0F172A'}
                         fontSize="10"
                         fontFamily="JetBrains Mono, monospace"
                       >
@@ -295,10 +300,10 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
           </section>
 
           {/* Weekly Progress Tracker */}
-          <section className="bg-[#111827] border border-slate-800 rounded-xl p-6 space-y-4">
+          <section className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
             <div>
-              <h3 className="text-base font-semibold text-white">Weekly Practice Tracker</h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">Weekly Practice Tracker</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Problems solved and weekly solve accuracy
               </p>
             </div>
@@ -307,18 +312,18 @@ export const BeforeAfterAnalyticsView: React.FC<BeforeAfterAnalyticsViewProps> =
               {comparison.weeklyProgress.map((wk) => (
                 <div
                   key={wk.weekLabel}
-                  className="flex items-center justify-between gap-3 text-xs py-1.5 border-b border-slate-800/60 last:border-0"
+                  className="flex items-center justify-between gap-3 text-xs py-1.5 border-b border-slate-200/80 dark:border-slate-800/60 last:border-0"
                 >
-                  <span className="font-mono-num text-slate-400 w-16 shrink-0">
+                  <span className="font-mono-num text-slate-500 dark:text-slate-400 w-16 shrink-0">
                     Wk {wk.weekLabel}
                   </span>
-                  <div className="flex-1 h-2 bg-[#0B101B] rounded-full overflow-hidden">
+                  <div className="flex-1 h-2 bg-slate-100 dark:bg-[#0B101B] rounded-full overflow-hidden">
                     <div
                       className="h-full bg-emerald-500 rounded-full"
                       style={{ width: `${Math.min(100, wk.accuracyPct)}%` }}
                     />
                   </div>
-                  <span className="font-mono-num text-slate-200 w-28 text-right shrink-0">
+                  <span className="font-mono-num text-slate-800 dark:text-slate-200 w-28 text-right shrink-0">
                     {wk.solved} AC · {wk.accuracyPct}%
                   </span>
                 </div>

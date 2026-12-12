@@ -9,7 +9,9 @@ import {
   LogOut,
   Map as MapIcon,
   Menu,
+  Moon,
   SlidersHorizontal,
+  Sun,
   X,
 } from 'lucide-react';
 import { BeforeAfterAnalyticsView } from './components/BeforeAfterAnalyticsView';
@@ -44,6 +46,7 @@ import {
 } from './types/cp';
 
 type ActiveTab = 'overview' | 'graph' | 'roadmap' | 'analytics' | 'log';
+type ThemeMode = 'light' | 'dark';
 
 const NAV_ITEMS: Array<{ id: ActiveTab; label: string; icon: typeof LayoutDashboard }> = [
   { id: 'overview', label: 'Skill Mastery', icon: LayoutDashboard },
@@ -54,6 +57,25 @@ const NAV_ITEMS: Array<{ id: ActiveTab; label: string; icon: typeof LayoutDashbo
 ];
 
 export default function App() {
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      const saved = localStorage.getItem('algopath-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // ignore storage access issues
+    }
+    return 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('algopath-theme', theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
+
   const [activeTab, setActiveTab] = useState<ActiveTab>('overview');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
@@ -104,7 +126,6 @@ export default function App() {
           loadSnapshots(user.uid),
         ]);
 
-        // Merge cloud submissions with preset baseline history if cloud only has starter batch
         const existingIds = new Set(cloudSubs.map((s) => s.id));
         const mergedSubs = [
           ...cloudSubs,
@@ -131,7 +152,6 @@ export default function App() {
     return unsub;
   }, []);
 
-  // Recompute all intelligence modules dynamically whenever submissions/progress change
   const skillSummary = useMemo(
     () =>
       computeSkillProfile(
@@ -276,7 +296,6 @@ export default function App() {
   }
 
   function handleSimulateGuidedPractice() {
-    // Adds 5 targeted AC submissions across the user's top 2 roadmap steps to demonstrate measurable Before -> After lift
     const topSteps = roadmapSteps.slice(0, 2);
     if (topSteps.length === 0) return;
 
@@ -369,12 +388,43 @@ export default function App() {
 
   const activeNavLabel = NAV_ITEMS.find((n) => n.id === activeTab)?.label ?? 'Skill Mastery';
 
+  const ThemeSwitcher = () => (
+    <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg">
+      <button
+        type="button"
+        onClick={() => setTheme('light')}
+        aria-label="Switch to light theme"
+        className={`flex-1 py-1.5 px-2.5 text-xs font-medium rounded-md transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 ${
+          theme === 'light'
+            ? 'bg-white text-slate-900 shadow-xs'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+        }`}
+      >
+        <Sun className="w-3.5 h-3.5" />
+        Light
+      </button>
+      <button
+        type="button"
+        onClick={() => setTheme('dark')}
+        aria-label="Switch to dark theme"
+        className={`flex-1 py-1.5 px-2.5 text-xs font-medium rounded-md transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 ${
+          theme === 'dark'
+            ? 'bg-indigo-600 text-white'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+        }`}
+      >
+        <Moon className="w-3.5 h-3.5" />
+        Dark
+      </button>
+    </div>
+  );
+
   return (
-    <div className="min-h-screen bg-[#0B101B] text-slate-100 flex">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0B101B] text-slate-900 dark:text-slate-100 flex transition-colors">
       {/* Left Sidebar (Desktop) */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-slate-800/90 bg-[#0D1322]">
-        <div className="h-16 px-6 flex items-center border-b border-slate-800/90">
-          <span className="text-lg font-bold tracking-tight text-white font-display whitespace-nowrap shrink-0">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0D1322]">
+        <div className="h-16 px-6 flex items-center border-b border-slate-200 dark:border-slate-800/90">
+          <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white font-display whitespace-nowrap shrink-0">
             AlgoPath
           </span>
         </div>
@@ -390,8 +440,8 @@ export default function App() {
                 onClick={() => setActiveTab(item.id)}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-indigo-600/15 text-indigo-300 border border-indigo-500/30'
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/40 border border-transparent'
+                    ? 'bg-indigo-50 dark:bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/40 border border-transparent'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -401,26 +451,28 @@ export default function App() {
           })}
         </nav>
 
-        {/* Programmer Snapshot + Cloud Account */}
-        <div className="p-4 border-t border-slate-800/90 space-y-3">
-          <div className="text-xs space-y-1">
-            <div className="font-semibold text-white truncate">{activeProfile.displayName}</div>
-            <div className="font-mono-num text-slate-400 truncate">
+        {/* Theme Switcher + Programmer Snapshot + Cloud Account */}
+        <div className="p-4 border-t border-slate-200 dark:border-slate-800/90 space-y-3">
+          <ThemeSwitcher />
+
+          <div className="text-xs space-y-1 pt-1">
+            <div className="font-semibold text-slate-900 dark:text-white truncate">{activeProfile.displayName}</div>
+            <div className="font-mono-num text-slate-500 dark:text-slate-400 truncate">
               @{activeProfile.handle} · {activeProfile.currentRating} → {activeProfile.targetRating}
             </div>
           </div>
 
-          {authError && <p className="text-[11px] text-rose-400">{authError}</p>}
+          {authError && <p className="text-[11px] text-rose-600 dark:text-rose-400">{authError}</p>}
 
           {authUser ? (
             <div className="space-y-2">
-              <div className="text-[11px] text-emerald-400 truncate">
+              <div className="text-[11px] text-emerald-600 dark:text-emerald-400 truncate">
                 Synced · {authUser.email}
               </div>
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="w-full py-2 px-3 text-xs font-medium text-slate-300 hover:text-white bg-[#0B101B] border border-slate-800 rounded-lg transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                className="w-full py-2 px-3 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Sign Out
@@ -430,7 +482,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleGoogleSignIn}
-              className="w-full py-2 px-3 text-xs font-medium text-slate-200 hover:text-white bg-[#0B101B] hover:bg-slate-800 border border-slate-700 rounded-lg transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+              className="w-full py-2 px-3 text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-slate-50 dark:bg-[#0B101B] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
             >
               <LogIn className="w-3.5 h-3.5" />
               Save Progress with Google
@@ -443,17 +495,17 @@ export default function App() {
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/70"
+            className="fixed inset-0 bg-black/60"
             onClick={() => setMobileNavOpen(false)}
           />
-          <aside className="relative z-10 w-64 bg-[#0D1322] border-r border-slate-800 flex flex-col h-full">
-            <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800">
-              <span className="text-lg font-bold text-white font-display">AlgoPath</span>
+          <aside className="relative z-10 w-64 bg-white dark:bg-[#0D1322] border-r border-slate-200 dark:border-slate-800 flex flex-col h-full">
+            <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+              <span className="text-lg font-bold text-slate-900 dark:text-white font-display">AlgoPath</span>
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(false)}
                 aria-label="Close navigation"
-                className="p-1.5 text-slate-400 hover:text-white"
+                className="p-1.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -472,8 +524,8 @@ export default function App() {
                     }}
                     className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-indigo-600/15 text-indigo-300 border border-indigo-500/30'
-                        : 'text-slate-400 hover:text-slate-100 border border-transparent'
+                        ? 'bg-indigo-50 dark:bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 border border-transparent'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
@@ -482,6 +534,9 @@ export default function App() {
                 );
               })}
             </nav>
+            <div className="p-4 border-t border-slate-200 dark:border-slate-800">
+              <ThemeSwitcher />
+            </div>
           </aside>
         </div>
       )}
@@ -489,22 +544,22 @@ export default function App() {
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar Contract: Breadcrumb/Context on left, 1 primary action on right */}
-        <header className="h-16 px-4 sm:px-8 border-b border-slate-800/90 bg-[#0B101B] flex items-center justify-between gap-8">
+        <header className="h-16 px-4 sm:px-8 border-b border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0B101B] flex items-center justify-between gap-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open navigation"
-              className="lg:hidden p-2 text-slate-400 hover:text-white rounded-lg"
+              className="lg:hidden p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 text-sm truncate">
-              <span className="font-semibold text-white whitespace-nowrap">AlgoPath</span>
-              <span className="text-slate-600">/</span>
-              <span className="text-slate-300 whitespace-nowrap">{activeNavLabel}</span>
-              <span className="hidden md:inline text-slate-600">·</span>
-              <span className="hidden md:inline text-xs font-mono-num text-slate-400 truncate">
+              <span className="font-semibold text-slate-900 dark:text-white whitespace-nowrap">AlgoPath</span>
+              <span className="text-slate-400 dark:text-slate-600">/</span>
+              <span className="text-slate-600 dark:text-slate-300 whitespace-nowrap">{activeNavLabel}</span>
+              <span className="hidden md:inline text-slate-400 dark:text-slate-600">·</span>
+              <span className="hidden md:inline text-xs font-mono-num text-slate-500 dark:text-slate-400 truncate">
                 {activeProfile.displayName} ({activeProfile.currentRating} → {activeProfile.targetRating})
               </span>
             </div>
@@ -521,12 +576,12 @@ export default function App() {
         </header>
 
         {notice && (
-          <div className="mx-4 sm:mx-8 mt-4 px-4 py-2.5 rounded-lg bg-emerald-950/50 border border-emerald-700/50 text-xs text-emerald-200 flex items-center justify-between">
+          <div className="mx-4 sm:mx-8 mt-4 px-4 py-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-700/50 text-xs text-emerald-800 dark:text-emerald-200 flex items-center justify-between">
             <span>{notice}</span>
             <button
               type="button"
               onClick={() => setNotice(null)}
-              className="text-emerald-300 hover:text-white ml-4"
+              className="text-emerald-700 dark:text-emerald-300 hover:text-emerald-950 dark:hover:text-white ml-4"
             >
               Dismiss
             </button>
@@ -555,6 +610,7 @@ export default function App() {
               skillSummary={skillSummary}
               diagnostics={diagnostics}
               initialSelectedId={graphFocusId}
+              theme={theme}
               onJumpToRoadmap={(cid) => {
                 setRoadmapFocusId(cid);
                 setActiveTab('roadmap');
@@ -575,6 +631,7 @@ export default function App() {
             <BeforeAfterAnalyticsView
               comparison={beforeAfterComparison}
               contests={activeProfile.contests}
+              theme={theme}
               onRecordCheckpoint={handleRecordCheckpoint}
               onSimulateGuidedPractice={handleSimulateGuidedPractice}
             />

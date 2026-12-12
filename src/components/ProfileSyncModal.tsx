@@ -117,12 +117,12 @@ export const ProfileSyncModal: React.FC<ProfileSyncModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-      <div className="bg-[#111827] border border-slate-800 rounded-xl max-w-2xl w-full p-6 space-y-6 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl max-w-2xl w-full p-6 space-y-6 max-h-[90vh] overflow-y-auto shadow-xl">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-white">Programmer Profile & Platform Sync</h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Programmer Profile & Platform Sync</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Switch sample cohorts, sync a live Codeforces handle, or calibrate your rating target
             </p>
           </div>
@@ -130,7 +130,7 @@ export const ProfileSyncModal: React.FC<ProfileSyncModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 text-slate-400 hover:text-white rounded-lg"
+            className="p-1.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-lg"
           >
             <X className="w-5 h-5" />
           </button>
@@ -139,9 +139,9 @@ export const ProfileSyncModal: React.FC<ProfileSyncModalProps> = ({
         {/* Live Codeforces Sync */}
         <form
           onSubmit={handleCodeforcesSync}
-          className="p-4 rounded-lg bg-[#0B101B] border border-slate-800 space-y-3"
+          className="p-4 rounded-lg bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 space-y-3"
         >
-          <div className="text-xs font-semibold text-slate-200">
+          <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
             Live Codeforces API Sync
           </div>
           <div className="flex flex-col sm:flex-row gap-2">
@@ -150,7 +150,7 @@ export const ProfileSyncModal: React.FC<ProfileSyncModalProps> = ({
               value={cfHandle}
               onChange={(e) => setCfHandle(e.target.value)}
               placeholder="Enter Codeforces handle (e.g. tourist, Benq)"
-              className="flex-1 bg-[#111827] border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+              className="flex-1 bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
             <button
               type="submit"
@@ -165,12 +165,12 @@ export const ProfileSyncModal: React.FC<ProfileSyncModalProps> = ({
               Sync Handle
             </button>
           </div>
-          {syncError && <p className="text-xs text-rose-400">{syncError}</p>}
+          {syncError && <p className="text-xs text-rose-600 dark:text-rose-400">{syncError}</p>}
         </form>
 
         {/* Curated Programmer Cohorts */}
         <div className="space-y-2.5">
-          <div className="text-xs font-semibold text-slate-200">
+          <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
             Sample Programmer Profiles (Multi-Week Practice Telemetry)
           </div>
           <div className="grid grid-cols-1 gap-2.5">
@@ -186,19 +186,19 @@ export const ProfileSyncModal: React.FC<ProfileSyncModalProps> = ({
                   }}
                   className={`text-left p-3.5 rounded-lg border transition-colors ${
                     isSelected
-                      ? 'bg-[#1D1B3A] border-indigo-500'
-                      : 'bg-[#0B101B] border-slate-800 hover:border-slate-700'
+                      ? 'bg-indigo-50 dark:bg-[#1D1B3A] border-indigo-500'
+                      : 'bg-slate-50 dark:bg-[#0B101B] border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-sm font-semibold text-white">
+                  <div className="flex items-center justify-between gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                     <span>
-                      {preset.displayName} · <span className="font-mono-num text-slate-400">@{preset.handle}</span>
+                      {preset.displayName} · <span className="font-mono-num text-slate-500 dark:text-slate-400">@{preset.handle}</span>
                     </span>
-                    <span className="font-mono-num text-xs text-indigo-300">
+                    <span className="font-mono-num text-xs text-indigo-600 dark:text-indigo-300">
                       {preset.currentRating} → {preset.targetRating}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-1">{preset.bio}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{preset.bio}</p>
                 </button>
               );
             })}
@@ -206,46 +206,46 @@ export const ProfileSyncModal: React.FC<ProfileSyncModalProps> = ({
         </div>
 
         {/* Custom Profile Calibration */}
-        <form onSubmit={handleSaveCustom} className="space-y-3 pt-4 border-t border-slate-800">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
-            <UserPlus className="w-3.5 h-3.5 text-emerald-400" />
+        <form onSubmit={handleSaveCustom} className="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+            <UserPlus className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             Customize Active Profile & Target Rating
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
-              <label className="block text-[11px] text-slate-400 mb-1">Display Name</label>
+              <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Display Name</label>
               <input
                 type="text"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
-                className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white"
+                className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-slate-400 mb-1">Handle</label>
+              <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Handle</label>
               <input
                 type="text"
                 value={customHandle}
                 onChange={(e) => setCustomHandle(e.target.value)}
-                className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white"
+                className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-slate-400 mb-1">Current Rating</label>
+              <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Current Rating</label>
               <input
                 type="number"
                 value={customRating}
                 onChange={(e) => setCustomRating(Number(e.target.value))}
-                className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-mono-num text-white"
+                className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-mono-num text-slate-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-slate-400 mb-1">Target Rating</label>
+              <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Target Rating</label>
               <input
                 type="number"
                 value={customTarget}
                 onChange={(e) => setCustomTarget(Number(e.target.value))}
-                className="w-full bg-[#0B101B] border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-mono-num text-white"
+                className="w-full bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-mono-num text-slate-900 dark:text-white"
               />
             </div>
           </div>

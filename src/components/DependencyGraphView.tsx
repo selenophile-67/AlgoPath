@@ -15,6 +15,7 @@ interface DependencyGraphViewProps {
   skillSummary: SkillProfileSummary;
   diagnostics: RootCauseDiagnostic[];
   initialSelectedId?: string | null;
+  theme: 'light' | 'dark';
   onJumpToRoadmap: (conceptId: string) => void;
 }
 
@@ -37,8 +38,10 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
   skillSummary,
   diagnostics,
   initialSelectedId,
+  theme,
   onJumpToRoadmap,
 }) => {
+  const isDark = theme === 'dark';
   const [selectedId, setSelectedId] = useState<string>(
     initialSelectedId || diagnostics[0]?.rootPrerequisite.conceptId || 'dp_states'
   );
@@ -55,7 +58,6 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
     return ids;
   }, [diagnostics]);
 
-  // Compute ancestors and descendants of selectedId for lineage highlighting
   const { ancestors, descendants } = useMemo(() => {
     const anc = new Set<string>();
     const desc = new Set<string>();
@@ -111,23 +113,23 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Controls Header */}
-      <div className="bg-[#111827] border border-slate-800 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-white">Concept Dependency Graph</h2>
-          <p className="text-sm text-slate-400 mt-0.5">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Concept Dependency Graph</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
             Click any node to trace upstream prerequisites, downstream unlocks, and foundational bottlenecks
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 p-1 bg-[#0B101B] border border-slate-800 rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg">
             <button
               type="button"
               onClick={() => setHighlightMode('lineage')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 highlightMode === 'lineage'
                   ? 'bg-indigo-600 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
               Trace Selected Lineage
@@ -138,7 +140,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 highlightMode === 'bottlenecks'
                   ? 'bg-amber-600 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
               Highlight Bottlenecks
@@ -149,30 +151,30 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 highlightMode === 'all'
                   ? 'bg-slate-700 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
               Show All
             </button>
           </div>
 
-          <div className="flex items-center gap-1 bg-[#0B101B] border border-slate-800 rounded-lg p-1">
+          <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 rounded-lg p-1">
             <button
               type="button"
               onClick={() => setZoom((z) => Math.max(0.65, Number((z - 0.1).toFixed(2))))}
               aria-label="Zoom out graph"
-              className="p-1.5 text-slate-400 hover:text-white rounded transition-colors"
+              className="p-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded transition-colors"
             >
               <ZoomOut className="w-4 h-4" />
             </button>
-            <span className="text-xs font-mono-num text-slate-300 px-1.5">
+            <span className="text-xs font-mono-num text-slate-700 dark:text-slate-300 px-1.5">
               {Math.round(zoom * 100)}%
             </span>
             <button
               type="button"
               onClick={() => setZoom((z) => Math.min(1.3, Number((z + 0.1).toFixed(2))))}
               aria-label="Zoom in graph"
-              className="p-1.5 text-slate-400 hover:text-white rounded transition-colors"
+              className="p-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded transition-colors"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
@@ -180,7 +182,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
               type="button"
               onClick={() => setZoom(1)}
               aria-label="Reset zoom"
-              className="p-1.5 text-slate-400 hover:text-white rounded transition-colors"
+              className="p-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -191,7 +193,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
       {/* Main Split: Interactive DAG Canvas + Node Inspector */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* DAG Canvas */}
-        <div className="xl:col-span-8 bg-[#0D1322] border border-slate-800 rounded-xl overflow-hidden">
+        <div className="xl:col-span-8 bg-slate-100/70 dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
           <div className="overflow-auto max-h-[650px] p-2">
             <svg
               width={svgWidth * zoom}
@@ -209,7 +211,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill={isDark ? '#334155' : '#94A3B8'} />
                 </marker>
                 <marker
                   id="arrow-upstream"
@@ -220,7 +222,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill={isDark ? '#F59E0B' : '#D97706'} />
                 </marker>
                 <marker
                   id="arrow-downstream"
@@ -231,7 +233,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill={isDark ? '#34D399' : '#059669'} />
                 </marker>
               </defs>
 
@@ -241,7 +243,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                   key={label}
                   x={PAD_X + colIdx * COL_GAP}
                   y={28}
-                  fill="#94A3B8"
+                  fill={isDark ? '#94A3B8' : '#475569'}
                   fontSize="12"
                   fontWeight="600"
                 >
@@ -272,28 +274,28 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                   const isBottleneckEdge =
                     bottleneckIds.has(prereqId) && bottleneckIds.has(node.id);
 
-                  let stroke = '#1E293B';
+                  let stroke = isDark ? '#334155' : '#94A3B8';
                   let strokeWidth = 1.5;
-                  let opacity = 0.6;
+                  let opacity = isDark ? 0.6 : 0.7;
                   let marker = 'url(#arrow-default)';
 
                   if (highlightMode === 'lineage') {
                     if (isUpstreamEdge) {
-                      stroke = '#F59E0B';
+                      stroke = isDark ? '#F59E0B' : '#D97706';
                       strokeWidth = 2.4;
                       opacity = 1;
                       marker = 'url(#arrow-upstream)';
                     } else if (isDownstreamEdge) {
-                      stroke = '#34D399';
+                      stroke = isDark ? '#34D399' : '#059669';
                       strokeWidth = 2.4;
                       opacity = 1;
                       marker = 'url(#arrow-downstream)';
                     } else {
-                      opacity = 0.18;
+                      opacity = isDark ? 0.18 : 0.22;
                     }
                   } else if (highlightMode === 'bottlenecks') {
                     if (isBottleneckEdge) {
-                      stroke = '#F59E0B';
+                      stroke = isDark ? '#F59E0B' : '#D97706';
                       strokeWidth = 2.4;
                       opacity = 1;
                       marker = 'url(#arrow-upstream)';
@@ -328,20 +330,36 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
 
                 let nodeOpacity = 1;
                 if (highlightMode === 'lineage' && !isSelected && !isAncestor && !isDescendant) {
-                  nodeOpacity = 0.35;
+                  nodeOpacity = isDark ? 0.35 : 0.42;
                 } else if (highlightMode === 'bottlenecks' && !isBottleneck && !isSelected) {
-                  nodeOpacity = 0.35;
+                  nodeOpacity = isDark ? 0.35 : 0.42;
                 }
 
                 const strokeColor = isSelected
                   ? '#6366F1'
                   : isAncestor && highlightMode === 'lineage'
-                    ? '#F59E0B'
+                    ? isDark
+                      ? '#F59E0B'
+                      : '#D97706'
                     : isDescendant && highlightMode === 'lineage'
-                      ? '#10B981'
+                      ? isDark
+                        ? '#10B981'
+                        : '#059669'
                       : isBottleneck && highlightMode === 'bottlenecks'
-                        ? '#F59E0B'
-                        : '#1E293B';
+                        ? isDark
+                          ? '#F59E0B'
+                          : '#D97706'
+                        : isDark
+                          ? '#1E293B'
+                          : '#CBD5E1';
+
+                const fillBg = isSelected
+                  ? isDark
+                    ? '#1E1B4B'
+                    : '#EEF2FF'
+                  : isDark
+                    ? '#111827'
+                    : '#FFFFFF';
 
                 return (
                   <g
@@ -355,14 +373,14 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                       width={NODE_W}
                       height={NODE_H}
                       rx={10}
-                      fill={isSelected ? '#1E1B4B' : '#111827'}
+                      fill={fillBg}
                       stroke={strokeColor}
                       strokeWidth={isSelected ? 2 : 1.25}
                     />
                     <text
                       x={12}
                       y={24}
-                      fill="#F8FAFC"
+                      fill={isDark ? '#F8FAFC' : '#0F172A'}
                       fontSize="12.5"
                       fontWeight="600"
                     >
@@ -372,7 +390,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                       x={NODE_W - 12}
                       y={24}
                       textAnchor="end"
-                      fill={tStyle.hex}
+                      fill={isDark ? tStyle.hex : tStyle.lightHex}
                       fontSize="11.5"
                       fontWeight="700"
                       fontFamily="JetBrains Mono, monospace"
@@ -382,7 +400,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                     <text
                       x={12}
                       y={44}
-                      fill="#94A3B8"
+                      fill={isDark ? '#94A3B8' : '#475569'}
                       fontSize="10.5"
                       fontFamily="JetBrains Mono, monospace"
                     >
@@ -395,7 +413,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                       width={NODE_W - 24}
                       height={4}
                       rx={2}
-                      fill="#1E293B"
+                      fill={isDark ? '#1E293B' : '#E2E8F0'}
                     />
                     <rect
                       x={12}
@@ -403,7 +421,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                       width={Math.max(4, ((NODE_W - 24) * metrics.masteryScore) / 100)}
                       height={4}
                       rx={2}
-                      fill={tStyle.hex}
+                      fill={isDark ? tStyle.hex : tStyle.lightHex}
                     />
                   </g>
                 );
@@ -411,62 +429,62 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
             </svg>
           </div>
 
-          <div className="px-5 py-3 border-t border-slate-800 flex flex-wrap items-center gap-5 text-xs text-slate-400">
+          <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-5 text-xs text-slate-600 dark:text-slate-400">
             <span className="flex items-center gap-2">
-              <span className="w-3 h-0.5 bg-amber-400 inline-block" /> Upstream Prerequisites
+              <span className="w-3 h-0.5 bg-amber-500 dark:bg-amber-400 inline-block" /> Upstream Prerequisites
             </span>
             <span className="flex items-center gap-2">
-              <span className="w-3 h-0.5 bg-emerald-400 inline-block" /> Unlocked Downstream Concepts
+              <span className="w-3 h-0.5 bg-emerald-600 dark:bg-emerald-400 inline-block" /> Unlocked Downstream Concepts
             </span>
             <span className="flex items-center gap-2">
-              <span className="w-3 h-0.5 bg-indigo-400 inline-block" /> Selected Concept
+              <span className="w-3 h-0.5 bg-indigo-500 dark:bg-indigo-400 inline-block" /> Selected Concept
             </span>
           </div>
         </div>
 
         {/* Node Inspector Panel */}
-        <aside className="xl:col-span-4 bg-[#111827] border border-slate-800 rounded-xl p-5 space-y-5">
+        <aside className="xl:col-span-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-5">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-slate-400">{selectedNode.category}</span>
-              <span className="text-xs font-mono-num text-slate-400">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{selectedNode.category}</span>
+              <span className="text-xs font-mono-num text-slate-500 dark:text-slate-400">
                 Rating {selectedNode.difficultyRating}
               </span>
             </div>
-            <h3 className="text-lg font-semibold text-white mt-1">{selectedNode.name}</h3>
-            <p className="text-xs text-slate-300 leading-relaxed mt-1.5">
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mt-1">{selectedNode.name}</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5">
               {selectedNode.description}
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 py-3 border-y border-slate-800">
+          <div className="grid grid-cols-3 gap-3 py-3 border-y border-slate-200 dark:border-slate-800">
             <div>
               <div className={`text-xl font-bold font-mono-num ${tierStyle.text}`}>
                 {selectedMetrics.masteryScore}%
               </div>
-              <div className="text-[11px] text-slate-400">{selectedMetrics.tier}</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">{selectedMetrics.tier}</div>
             </div>
             <div>
-              <div className="text-xl font-bold font-mono-num text-slate-100">
+              <div className="text-xl font-bold font-mono-num text-slate-900 dark:text-slate-100">
                 {selectedMetrics.successRatePct}%
               </div>
-              <div className="text-[11px] text-slate-400">Accuracy</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">Accuracy</div>
             </div>
             <div>
-              <div className="text-xl font-bold font-mono-num text-slate-100">
+              <div className="text-xl font-bold font-mono-num text-slate-900 dark:text-slate-100">
                 {selectedMetrics.solvedCount}/{selectedMetrics.attemptedCount}
               </div>
-              <div className="text-[11px] text-slate-400">Solved</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">Solved</div>
             </div>
           </div>
 
           {/* Prerequisites */}
           <div className="space-y-2">
-            <h4 className="text-xs font-semibold text-slate-200">
+            <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200">
               Prerequisites ({selectedNode.prerequisites.length})
             </h4>
             {selectedNode.prerequisites.length === 0 ? (
-              <p className="text-xs text-slate-400">Foundational root concept (no prerequisites).</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Foundational root concept (no prerequisites).</p>
             ) : (
               <div className="space-y-1.5">
                 {selectedNode.prerequisites.map((pid) => {
@@ -477,12 +495,12 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                       key={pid}
                       type="button"
                       onClick={() => setSelectedId(pid)}
-                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-[#0B101B] border border-slate-800 hover:border-slate-700 text-xs transition-colors"
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-xs transition-colors"
                     >
-                      <span className="text-slate-200 font-medium">{pm.name}</span>
+                      <span className="text-slate-800 dark:text-slate-200 font-medium">{pm.name}</span>
                       <span
                         className={`font-mono-num flex items-center gap-1 ${
-                          met ? 'text-emerald-400' : 'text-amber-400'
+                          met ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
                         }`}
                       >
                         {met && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -497,11 +515,11 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
 
           {/* Unlocks */}
           <div className="space-y-2">
-            <h4 className="text-xs font-semibold text-slate-200">
+            <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200">
               Unlocks Downstream ({unlockedTargets.length})
             </h4>
             {unlockedTargets.length === 0 ? (
-              <p className="text-xs text-slate-400">Terminal mastery capstone topic.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Terminal mastery capstone topic.</p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {unlockedTargets.map((child) => (
@@ -509,7 +527,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                     key={child.id}
                     type="button"
                     onClick={() => setSelectedId(child.id)}
-                    className="px-2.5 py-1 text-xs bg-[#0B101B] border border-slate-800 hover:border-emerald-500/50 text-slate-300 rounded-md transition-colors"
+                    className="px-2.5 py-1 text-xs bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-slate-700 dark:text-slate-300 rounded-md transition-colors"
                   >
                     {child.shortName}
                   </button>
@@ -520,7 +538,7 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
 
           {/* Curated Resources & Problems */}
           <div className="space-y-2">
-            <h4 className="text-xs font-semibold text-slate-200">Study Resources</h4>
+            <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200">Study Resources</h4>
             <div className="space-y-1.5">
               {selectedNode.learningResources.map((res) => (
                 <a
@@ -528,10 +546,10 @@ export const DependencyGraphView: React.FC<DependencyGraphViewProps> = ({
                   href={res.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#0B101B] border border-slate-800 hover:border-indigo-500/50 text-xs text-slate-200 transition-colors"
+                  className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 text-xs text-slate-800 dark:text-slate-200 transition-colors"
                 >
                   <span className="truncate pr-2">
-                    {res.title} · <span className="text-slate-400">{res.source}</span>
+                    {res.title} · <span className="text-slate-500 dark:text-slate-400">{res.source}</span>
                   </span>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 </a>

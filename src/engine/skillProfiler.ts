@@ -23,23 +23,24 @@ export function getTierColorClasses(tier: MasteryTier): {
   text: string;
   accent: string;
   hex: string;
+  lightHex: string;
 } {
   switch (tier) {
     case 'Grandmaster':
-      return { bar: 'bg-rose-500', text: 'text-rose-400', accent: 'border-rose-500/40', hex: '#F43F5E' };
+      return { bar: 'bg-rose-500', text: 'text-rose-600 dark:text-rose-400', accent: 'border-rose-500/40', hex: '#F43F5E', lightHex: '#E11D48' };
     case 'Legend':
-      return { bar: 'bg-amber-400', text: 'text-amber-300', accent: 'border-amber-400/40', hex: '#FBBF24' };
+      return { bar: 'bg-amber-500 dark:bg-amber-400', text: 'text-amber-600 dark:text-amber-300', accent: 'border-amber-500/40', hex: '#FBBF24', lightHex: '#D97706' };
     case 'Master':
-      return { bar: 'bg-emerald-500', text: 'text-emerald-400', accent: 'border-emerald-500/40', hex: '#10B981' };
+      return { bar: 'bg-emerald-500', text: 'text-emerald-600 dark:text-emerald-400', accent: 'border-emerald-500/40', hex: '#10B981', lightHex: '#059669' };
     case 'Expert':
-      return { bar: 'bg-blue-500', text: 'text-blue-400', accent: 'border-blue-500/40', hex: '#3B82F6' };
+      return { bar: 'bg-blue-500', text: 'text-blue-600 dark:text-blue-400', accent: 'border-blue-500/40', hex: '#3B82F6', lightHex: '#2563EB' };
     case 'Advanced':
-      return { bar: 'bg-cyan-400', text: 'text-cyan-300', accent: 'border-cyan-400/40', hex: '#22D3EE' };
+      return { bar: 'bg-cyan-500 dark:bg-cyan-400', text: 'text-cyan-700 dark:text-cyan-300', accent: 'border-cyan-500/40', hex: '#22D3EE', lightHex: '#0E7490' };
     case 'Intermediate':
-      return { bar: 'bg-indigo-400', text: 'text-indigo-300', accent: 'border-indigo-400/40', hex: '#818CF8' };
+      return { bar: 'bg-indigo-500 dark:bg-indigo-400', text: 'text-indigo-600 dark:text-indigo-300', accent: 'border-indigo-500/40', hex: '#818CF8', lightHex: '#4F46E5' };
     case 'Beginner':
     default:
-      return { bar: 'bg-slate-500', text: 'text-slate-400', accent: 'border-slate-600/40', hex: '#64748B' };
+      return { bar: 'bg-slate-400 dark:bg-slate-500', text: 'text-slate-600 dark:text-slate-400', accent: 'border-slate-400/40', hex: '#64748B', lightHex: '#475569' };
   }
 }
 

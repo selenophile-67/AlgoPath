@@ -38,10 +38,10 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="min-h-screen bg-[#0B101B] text-slate-100 flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-[#111827] border border-slate-800 rounded-xl p-6 space-y-4">
-            <h2 className="text-lg font-semibold text-white">Something went wrong</h2>
-            <p className="text-sm text-slate-300 leading-relaxed break-words">{displayMsg}</p>
+        <div className="min-h-screen bg-slate-50 dark:bg-[#0B101B] text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
+          <div className="max-w-lg w-full bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Something went wrong</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed break-words">{displayMsg}</p>
             <button
               type="button"
               onClick={() => this.setState({ hasError: false, message: '' })}
