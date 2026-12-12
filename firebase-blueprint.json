@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Competitive programmer profile and target calibration",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["codeforces", "leetcode", "atcoder", "custom"]
+        },
+        "currentRating": {
+          "type": "integer"
+        },
+        "targetRating": {
+          "type": "integer"
+        },
+        "activePresetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "handle",
+        "platform",
+        "currentRating",
+        "targetRating",
+        "activePresetId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeSubmission": {
+      "title": "PracticeSubmission",
+      "description": "Individual competitive programming practice or contest submission record",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "problemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "problemTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "conceptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["AC", "WA", "TLE", "RE", "MLE"]
+        },
+        "attempts": {
+          "type": "integer"
+        },
+        "solveTimeMin": {
+          "type": "integer"
+        },
+        "hintsUsed": {
+          "type": "integer"
+        },
+        "submittedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "problemId",
+        "problemTitle",
+        "conceptId",
+        "rating",
+        "verdict",
+        "attempts",
+        "solveTimeMin",
+        "hintsUsed",
+        "submittedAt",
+        "createdAt"
+      ]
+    },
+    "RoadmapProgress": {
+      "title": "RoadmapProgress",
+      "description": "Tracks user progress and mastery assessment per concept in the adaptive learning path",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conceptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in_progress", "mastered"]
+        },
+        "completedProblems": {
+          "type": "array",
+          "description": "Problem IDs completed for this concept (max 20)"
+        },
+        "assessmentScore": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "conceptId",
+        "status",
+        "completedProblems",
+        "assessmentScore",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PerformanceSnapshot": {
+      "title": "PerformanceSnapshot",
+      "description": "Before-and-after performance benchmark snapshot for measuring intervention impact",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "phase": {
+          "type": "string",
+          "enum": ["before", "after"]
+        },
+        "overallScore": {
+          "type": "number"
+        },
+        "accuracyPct": {
+          "type": "number"
+        },
+        "avgSolveTimeMin": {
+          "type": "number"
+        },
+        "avgProblemRating": {
+          "type": "integer"
+        },
+        "avgHints": {
+          "type": "number"
+        },
+        "contestRating": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "label",
+        "phase",
+        "overallScore",
+        "accuracyPct",
+        "avgSolveTimeMin",
+        "avgProblemRating",
+        "avgHints",
+        "contestRating",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile containing handle, rating goals, and PII email"
+    },
+    "/users/{userId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/PracticeSubmission" },
+      "description": "Practice and contest submissions owned by the user"
+    },
+    "/users/{userId}/roadmapProgress/{conceptId}": {
+      "schema": { "$ref": "#/entities/RoadmapProgress" },
+      "description": "Adaptive learning path step progress and mastery assessments owned by the user"
+    },
+    "/users/{userId}/snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/PerformanceSnapshot" },
+      "description": "Baseline and post-roadmap performance snapshots owned by the user"
+    }
+  }
+}

@@ -1,0 +1,235 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'email', 'handle', 'platform',
+        'currentRating', 'targetRating', 'activePresetId', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'displayName', 'email', 'handle', 'platform',
+        'currentRating', 'targetRating', 'activePresetId', 'createdAt', 'updatedAt'
+      ])
+      && data.uid is string && data.uid == userId && data.uid == request.auth.uid && isValidId(data.uid)
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+      && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+      && data.handle is string && data.handle.size() >= 1 && data.handle.size() <= 60
+      && data.platform is string && data.platform in ['codeforces', 'leetcode', 'atcoder', 'custom']
+      && data.currentRating is int && data.currentRating >= 0 && data.currentRating <= 4500
+      && data.targetRating is int && data.targetRating >= 0 && data.targetRating <= 4500
+      && data.activePresetId is string && data.activePresetId.size() >= 1 && data.activePresetId.size() <= 64
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidSubmission(data, userId) {
+      return data.keys().hasAll([
+        'ownerId', 'problemId', 'problemTitle', 'conceptId', 'rating',
+        'verdict', 'attempts', 'solveTimeMin', 'hintsUsed', 'submittedAt', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerId', 'problemId', 'problemTitle', 'conceptId', 'rating',
+        'verdict', 'attempts', 'solveTimeMin', 'hintsUsed', 'submittedAt', 'createdAt'
+      ])
+      && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+      && data.problemId is string && data.problemId.size() >= 1 && data.problemId.size() <= 40
+      && data.problemTitle is string && data.problemTitle.size() >= 1 && data.problemTitle.size() <= 140
+      && data.conceptId is string && isValidId(data.conceptId) && data.conceptId.size() <= 60
+      && data.rating is int && data.rating >= 400 && data.rating <= 4000
+      && data.verdict is string && data.verdict in ['AC', 'WA', 'TLE', 'RE', 'MLE']
+      && data.attempts is int && data.attempts >= 1 && data.attempts <= 100
+      && data.solveTimeMin is int && data.solveTimeMin >= 1 && data.solveTimeMin <= 600
+      && data.hintsUsed is int && data.hintsUsed >= 0 && data.hintsUsed <= 20
+      && data.submittedAt is string && data.submittedAt.size() >= 1 && data.submittedAt.size() <= 40
+      && data.createdAt is timestamp;
+    }
+
+    function isValidCompletedProblems(listVal) {
+      return listVal is list
+        && listVal.size() <= 20
+        && (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= 40));
+    }
+
+    function isValidRoadmapProgress(data, userId, conceptId) {
+      return data.keys().hasAll([
+        'ownerId', 'conceptId', 'status', 'completedProblems',
+        'assessmentScore', 'notes', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerId', 'conceptId', 'status', 'completedProblems',
+        'assessmentScore', 'notes', 'createdAt', 'updatedAt'
+      ])
+      && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+      && data.conceptId is string && data.conceptId == conceptId && isValidId(data.conceptId) && data.conceptId.size() <= 60
+      && data.status is string && data.status in ['pending', 'in_progress', 'mastered']
+      && isValidCompletedProblems(data.completedProblems)
+      && data.assessmentScore is int && data.assessmentScore >= 0 && data.assessmentScore <= 100
+      && data.notes is string && data.notes.size() <= 500
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidSnapshot(data, userId) {
+      return data.keys().hasAll([
+        'ownerId', 'label', 'phase', 'overallScore', 'accuracyPct',
+        'avgSolveTimeMin', 'avgProblemRating', 'avgHints', 'contestRating', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerId', 'label', 'phase', 'overallScore', 'accuracyPct',
+        'avgSolveTimeMin', 'avgProblemRating', 'avgHints', 'contestRating', 'createdAt'
+      ])
+      && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+      && data.label is string && data.label.size() >= 1 && data.label.size() <= 80
+      && data.phase is string && data.phase in ['before', 'after']
+      && (data.overallScore is number) && data.overallScore >= 0 && data.overallScore <= 100
+      && (data.accuracyPct is number) && data.accuracyPct >= 0 && data.accuracyPct <= 100
+      && (data.avgSolveTimeMin is number) && data.avgSolveTimeMin >= 0 && data.avgSolveTimeMin <= 600
+      && data.avgProblemRating is int && data.avgProblemRating >= 0 && data.avgProblemRating <= 4000
+      && (data.avgHints is number) && data.avgHints >= 0 && data.avgHints <= 20
+      && data.contestRating is int && data.contestRating >= 0 && data.contestRating <= 4500
+      && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().email == request.auth.token.email
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'handle', 'platform', 'currentRating',
+          'targetRating', 'activePresetId', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+
+      match /submissions/{submissionId} {
+        allow get: if isValidId(userId) && isValidId(submissionId) && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+
+        allow list: if isValidId(userId) && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(submissionId)
+          && isOwner(userId)
+          && isValidSubmission(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(submissionId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      match /roadmapProgress/{conceptId} {
+        allow get: if isValidId(userId) && isValidId(conceptId) && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+
+        allow list: if isValidId(userId) && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(conceptId)
+          && isOwner(userId)
+          && isValidRoadmapProgress(incoming(), userId, conceptId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(conceptId)
+          && isOwner(userId)
+          && isValidRoadmapProgress(incoming(), userId, conceptId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().conceptId == existing().conceptId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'completedProblems', 'notes', 'updatedAt']))
+            || (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'completedProblems', 'assessmentScore', 'notes', 'updatedAt']))
+          );
+
+        allow delete: if false;
+      }
+
+      match /snapshots/{snapshotId} {
+        allow get: if isValidId(userId) && isValidId(snapshotId) && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+
+        allow list: if isValidId(userId) && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(snapshotId)
+          && isOwner(userId)
+          && isValidSnapshot(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(snapshotId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

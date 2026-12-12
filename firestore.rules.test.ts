@@ -1,0 +1,112 @@
+/**
+ * Adversarial "Dirty Dozen" security specification tests for AlgoPath Firestore rules.
+ * Designed for execution against the Firebase Emulator Suite (`@firebase/rules-unit-testing`).
+ */
+
+export const DIRTY_DOZEN_PAYLOADS = [
+  {
+    name: '01. Cross-Tenant Profile Read',
+    operation: 'get',
+    path: 'users/userA',
+    auth: { uid: 'userB', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '02. User Directory Enumeration',
+    operation: 'list',
+    path: 'users',
+    auth: { uid: 'userA', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '03. Shadow Field Injection on Profile',
+    operation: 'create',
+    path: 'users/userA',
+    auth: { uid: 'userA', email: 'a@example.com', email_verified: true },
+    payload: {
+      uid: 'userA',
+      displayName: 'Alex',
+      email: 'a@example.com',
+      handle: 'alex_cp',
+      platform: 'codeforces',
+      currentRating: 1520,
+      targetRating: 1900,
+      activePresetId: 'alex-cm',
+      isAdmin: true,
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '04. Unverified Email Write',
+    operation: 'create',
+    path: 'users/userA',
+    auth: { uid: 'userA', email: 'a@example.com', email_verified: false },
+    payload: { uid: 'userA' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '05. Owner Spoofing in Submission',
+    operation: 'create',
+    path: 'users/userA/submissions/sub1',
+    auth: { uid: 'userB', email_verified: true },
+    payload: { ownerId: 'userA', problemId: 'CF-1A' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '06. Orphaned Submission Without Parent User',
+    operation: 'create',
+    path: 'users/userC/submissions/sub1',
+    auth: { uid: 'userC', email_verified: true },
+    payload: { ownerId: 'userC', problemId: 'CF-1A' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '07. Client Timestamp Forgery',
+    operation: 'create',
+    path: 'users/userA/submissions/sub2',
+    auth: { uid: 'userA', email_verified: true },
+    payload: { ownerId: 'userA', createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '08. Document ID Poisoning',
+    operation: 'create',
+    path: 'users/userA/submissions/bad$id!@#',
+    auth: { uid: 'userA', email_verified: true },
+    payload: { ownerId: 'userA' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '09. Unbounded Array Exhaustion',
+    operation: 'update',
+    path: 'users/userA/roadmapProgress/dp_memo',
+    auth: { uid: 'userA', email_verified: true },
+    payload: {
+      completedProblems: Array.from({ length: 25 }, (_, i) => `P-${i}`),
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Immutable Field Mutation',
+    operation: 'update',
+    path: 'users/userA/roadmapProgress/dp_memo',
+    auth: { uid: 'userA', email_verified: true },
+    payload: { ownerId: 'userB' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Value Poisoning on Status Enum',
+    operation: 'update',
+    path: 'users/userA/roadmapProgress/dp_memo',
+    auth: { uid: 'userA', email_verified: true },
+    payload: { status: 'super_admin_bypass' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Cross-Tenant Subcollection List',
+    operation: 'list',
+    path: 'users/userA/submissions',
+    auth: { uid: 'userB', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+];
