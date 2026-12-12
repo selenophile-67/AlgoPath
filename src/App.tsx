@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import {
   BarChart3,
+  Crosshair,
   GitBranch,
   History,
   LayoutDashboard,
@@ -20,6 +21,7 @@ import { LearningRoadmapView } from './components/LearningRoadmapView';
 import { MasteryOverview } from './components/MasteryOverview';
 import { PracticeLogView } from './components/PracticeLogView';
 import { ProfileSyncModal } from './components/ProfileSyncModal';
+import { TargetedPracticeView } from './components/TargetedPracticeView';
 import { PROGRAMMER_PRESETS } from './data/presets';
 import { computeBeforeAfterComparison } from './engine/analyticsEngine';
 import { generateAdaptiveLearningPath } from './engine/pathGenerator';
@@ -45,13 +47,14 @@ import {
   RoadmapProgressRecord,
 } from './types/cp';
 
-type ActiveTab = 'overview' | 'graph' | 'roadmap' | 'analytics' | 'log';
+type ActiveTab = 'overview' | 'graph' | 'roadmap' | 'practice' | 'analytics' | 'log';
 type ThemeMode = 'light' | 'dark';
 
 const NAV_ITEMS: Array<{ id: ActiveTab; label: string; icon: typeof LayoutDashboard }> = [
   { id: 'overview', label: 'Skill Mastery', icon: LayoutDashboard },
   { id: 'graph', label: 'Dependency Graph', icon: GitBranch },
   { id: 'roadmap', label: 'Learning Roadmap', icon: MapIcon },
+  { id: 'practice', label: 'Weak-Topic Practice', icon: Crosshair },
   { id: 'analytics', label: 'Before & After', icon: BarChart3 },
   { id: 'log', label: 'Practice Log', icon: History },
 ];
@@ -624,6 +627,19 @@ export default function App() {
               focusedConceptId={roadmapFocusId}
               onLogPracticeProblem={handleLogPracticeProblem}
               onSaveProgress={handleSaveProgress}
+            />
+          )}
+
+          {activeTab === 'practice' && (
+            <TargetedPracticeView
+              targetRating={activeProfile.targetRating}
+              skillSummary={skillSummary}
+              diagnostics={diagnostics}
+              onSubmitDrill={handleAddSubmission}
+              onJumpToRoadmap={(cid) => {
+                setRoadmapFocusId(cid);
+                setActiveTab('roadmap');
+              }}
             />
           )}
 
